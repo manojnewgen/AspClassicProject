@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OktaSamlIntegration.Core/OktaSamlIntegration.Core.csproj" />
+    <Project Path="src/OktaSamlIntegration.Infrastructure/OktaSamlIntegration.Infrastructure.csproj" />
+    <Project Path="src/OktaSamlIntegration.Web/OktaSamlIntegration.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OktaSamlIntegration.Tests/OktaSamlIntegration.Tests.csproj" />
+  </Folder>
+</Solution>
