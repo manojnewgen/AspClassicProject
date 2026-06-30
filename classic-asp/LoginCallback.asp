@@ -28,7 +28,7 @@ If Err.Number <> 0 Then
     Response.End
 End If
 
-sql = "SELECT Email FROM dbo.WebSessions WHERE Token = ? AND ExpiresAt > GETDATE()"
+sql = "SELECT Email, UserType, DisplayName FROM dbo.WebSessions WHERE Token = ? AND ExpiresAt > GETDATE()"
 Set cmd = Server.CreateObject("ADODB.Command")
 Set cmd.ActiveConnection = conn
 cmd.CommandText = sql
@@ -45,12 +45,15 @@ If Err.Number <> 0 Then
     Response.End
 End If
 
+Dim userType, displayName
 If rs.EOF Then
     conn.RollbackTrans
     Response.Write "<html><body><h3>Authentication Failed</h3><p>The single-use token has expired or is invalid.</p></body></html>"
     Response.End
 Else
     email = rs("Email")
+    userType = rs("UserType")
+    displayName = rs("DisplayName")
     
     ' Close the SELECT recordset before executing another command on the same connection
     rs.Close
@@ -145,6 +148,8 @@ Else
     ' 5. Establish legacy VBScript Session variables
     Session("UserId") = localUserId
     Session("Email") = email
+    Session("UserType") = userType
+    Session("DisplayName") = displayName
     
     ' 6. Clean up resources
     Set cmd = Nothing

@@ -24,3 +24,9 @@ packages/
 
 # Logs
 *.log
+
+# Sensitive configuration files (passwords, certificates, environment overrides)
+appsettings.local.json
+appsettings.Development.json
+appsettings.Production.json
+appsettings.json

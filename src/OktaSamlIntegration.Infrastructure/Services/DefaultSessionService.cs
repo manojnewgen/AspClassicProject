@@ -25,7 +25,7 @@ namespace OktaSamlIntegration.Infrastructure.Services
             _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         }
 
-        public async Task<string> CreateSessionAsync(LocalUser user)
+        public async Task<string> CreateSessionAsync(LocalUser user, string userType, string displayName)
         {
             if (user == null) throw new ArgumentNullException(nameof(user));
 
@@ -52,8 +52,8 @@ namespace OktaSamlIntegration.Infrastructure.Services
             using (var conn = new SqlConnection(connString))
             {
                 await conn.OpenAsync();
-                string sql = "INSERT INTO dbo.WebSessions (Token, Email, CreatedAt, ExpiresAt, IPAddress, UserAgent) " +
-                             "VALUES (@Token, @Email, GETDATE(), DATEADD(minute, 2, GETDATE()), @IPAddress, @UserAgent)";
+                string sql = "INSERT INTO dbo.WebSessions (Token, Email, CreatedAt, ExpiresAt, IPAddress, UserAgent, UserType, DisplayName) " +
+                             "VALUES (@Token, @Email, GETDATE(), DATEADD(minute, 2, GETDATE()), @IPAddress, @UserAgent, @UserType, @DisplayName)";
 
                 using (var cmd = new SqlCommand(sql, conn))
                 {
@@ -61,6 +61,8 @@ namespace OktaSamlIntegration.Infrastructure.Services
                     cmd.Parameters.AddWithValue("@Email", user.Email);
                     cmd.Parameters.AddWithValue("@IPAddress", ipAddress);
                     cmd.Parameters.AddWithValue("@UserAgent", userAgent);
+                    cmd.Parameters.AddWithValue("@UserType", userType ?? "External");
+                    cmd.Parameters.AddWithValue("@DisplayName", displayName ?? string.Empty);
 
                     await cmd.ExecuteNonQueryAsync();
                 }
