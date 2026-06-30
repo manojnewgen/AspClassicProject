@@ -8,10 +8,13 @@ using OktaSamlIntegration.Core.Interfaces;
 using OktaSamlIntegration.Infrastructure.Services;
 using OktaSamlIntegration.Web.Middleware;
 
+using OktaSamlIntegration.Infrastructure.Providers;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // 1. Bind configurations
 builder.Services.Configure<SamlSettings>(builder.Configuration.GetSection("SamlSettings"));
+builder.Services.Configure<BrokerSettings>(builder.Configuration.GetSection("BrokerSettings"));
 
 // 2. Register core & infrastructure dependencies
 builder.Services.AddHttpContextAccessor();
@@ -20,9 +23,11 @@ builder.Services.AddMemoryCache();
 builder.Services.AddTransient<IReplayDetector, MemoryCacheReplayDetector>();
 builder.Services.AddTransient<ISamlValidator, SamlValidator>();
 builder.Services.AddTransient<IUserOnboardingService, DefaultUserOnboardingService>();
-builder.Services.AddTransient<IIdentityProviderClient, SamlIdentityProviderService>();
 builder.Services.AddTransient<IUserLookupService, DefaultUserLookupService>();
 builder.Services.AddTransient<ISessionService, DefaultSessionService>();
+builder.Services.AddTransient<IUserClassificationService, UserClassificationService>();
+
+builder.Services.AddTransient<IAuthenticationProvider, OktaSamlProvider>();
 
 // 3. Register controllers
 builder.Services.AddControllers();

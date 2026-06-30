@@ -95,7 +95,8 @@ Set conn = Nothing
         <div class="user-info">
             <p><strong>Local User ID:</strong> <%= userId %></p>
             <p><strong>Username:</strong> <%= username %></p>
-            <p><strong>Display Name:</strong> <%= fullName %></p>
+            <p><strong>Display Name:</strong> <%= Session("DisplayName") %></p>
+            <p><strong>User Type:</strong> <%= Session("UserType") %></p>
             <p><strong>Email Address:</strong> <%= email %></p>
         </div>
 
